@@ -1,0 +1,52 @@
+body {
+  background: #e3f2fd;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 380px;              /* controls textbox + button width */
+  margin: 80px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 20px;
+  background: #fff3cd;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}
+
+.map {
+  margin-top: 20px;
+  height: 250px;
+  border-radius: 10px;
+  overflow: hidden;
+}

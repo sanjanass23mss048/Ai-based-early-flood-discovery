@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flood Prediction Map</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet/dist/leaflet.css"
+    />
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌊 Flood Prediction System</h2>
+
+    <form method="POST">
+        <input type="text" name="district" placeholder="Enter District" required>
+        <input type="text" name="area" placeholder="Area (Residential/RiverSide)" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+        <div class="result">
+            <p><b>Temperature:</b> {{ result.temp }} °C</p>
+            <p><b>Humidity:</b> {{ result.humidity }} %</p>
+            <p><b>Rainfall:</b> {{ result.rainfall }} mm</p>
+            <h3>🚨 Flood Level: {{ result.flood }}</h3>
+        </div>
+    {% endif %}
+</div>
+
+{% if map_data %}
+<div id="map"></div>
+
+<script>
+    var map = L.map('map').setView([{{ map_data.lat }}, {{ map_data.lon }}], 10);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    L.marker([{{ map_data.lat }}, {{ map_data.lon }}])
+        .addTo(map)
+        .bindPopup("{{ map_data.district }}")
+        .openPopup();
+</script>
+{% endif %}
+
+</body>
+</html>
